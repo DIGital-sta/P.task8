@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практична робота №8 — Серверна розробка на PHP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --card-border-hover: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    header {
+      padding: 50px 20px 30px;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+      background-color: #ffffff;
+    }
+
+    .subtitle {
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    .desc {
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    main {
+      flex: 1;
+      max-width: 1100px;
+      width: 90%;
+      margin: 0 auto;
+      padding: 40px 0 60px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--card-border-hover);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .badge-container {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid #e2e8f0;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .btn-run {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 20px;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-run:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-run svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .featured-card {
+      grid-column: 1 / -1;
+    }
+
+    @media (min-width: 768px) {
+      .featured-card {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+        align-items: center;
+      }
+      
+      .featured-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .featured-action {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .featured-card .card-desc {
+        margin-bottom: 0;
+      }
+    }
+
+    footer {
+      padding: 24px 20px;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      background-color: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="subtitle">Практична робота №8</div>
+    <h1>Веб-розробка на стороні сервера</h1>
+    <p class="desc">Комплексна інтеграція сценаріїв, керування динамічним контентом та взаємодія клієнт-сервер за допомогою PHP</p>
+  </header>
+
+  <main>
+    <div class="grid">
+      <!-- 1 -->
+      <div class="card">
+        <div>
+          <div class="badge-container">
+            <span class="badge">PHP Core</span>
+            <span class="badge">Виведення</span>
+          </div>
+          <h2 class="card-title">Базовий сценарій та генерація контенту</h2>
+          <p class="card-desc">Конфігурація серверного оточення, перша ініціалізація та динамічний вивід даних за допомогою конструкції echo.</p>
+        </div>
+        <div class="card-action">
+          <a href="hello.php" class="btn-run">
+            Запустити модуль
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="card">
+        <div>
+          <div class="badge-container">
+            <span class="badge">PHP Core</span>
+            <span class="badge">Змінні</span>
+          </div>
+          <h2 class="card-title">Динамічна типізація та конкатенація</h2>
+          <p class="card-desc">Робота зі змінними, вивчення поведінки типів даних при рендерингу та об'єднання текстових сегментів для розмітки.</p>
+        </div>
+        <div class="card-action">
+          <a href="variables.php" class="btn-run">
+            Запустити модуль
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="card">
+        <div>
+          <div class="badge-container">
+            <span class="badge">PHP Logic</span>
+            <span class="badge">Умови</span>
+          </div>
+          <h2 class="card-title">Керування логікою та розгалуження</h2>
+          <p class="card-desc">Створення розгалужених сценаріїв за допомогою умовних операторів if та else для побудови інтерактивних сторінок.</p>
+        </div>
+        <div class="card-action">
+          <a href="condition.php" class="btn-run">
+            Запустити модуль
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="card">
+        <div>
+          <div class="badge-container">
+            <span class="badge">PHP Logic</span>
+            <span class="badge">Цикли</span>
+          </div>
+          <h2 class="card-title">Автоматизація та циклічні алгоритми</h2>
+          <p class="card-desc">Програмування повторюваних операцій за допомогою циклів for. Динамічна генерація структур та списків даних.</p>
+        </div>
+        <div class="card-action">
+          <a href="loop.php" class="btn-run">
+            Запустити модуль
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="card">
+        <div>
+          <div class="badge-container">
+            <span class="badge">HTML Form</span>
+            <span class="badge">GET</span>
+          </div>
+          <h2 class="card-title">Інтерфейс збору та обробки GET-параметрів</h2>
+          <p class="card-desc">Передача несекретних даних через URL. Обробка глобальних масивів $_GET для фільтрації інформації та пошуку.</p>
+        </div>
+        <div class="card-action">
+          <a href="form-get.html" class="btn-run">
+            Запустити модуль
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="card">
+        <div>
+          <div class="badge-container">
+            <span class="badge">HTML Form</span>
+            <span class="badge">POST</span>
+          </div>
+          <h2 class="card-title">Захищений обмін даними за методом POST</h2>
+          <p class="card-desc">Передача користувацьких даних через тіло HTTP-запиту. Валідація та безпечна вибірка суперглобального масиву $_POST.</p>
+        </div>
+        <div class="card-action">
+          <a href="form-post.html" class="btn-run">
+            Запустити модуль
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 7 (Featured/Full Width) -->
+      <div class="card featured-card">
+        <div class="featured-content">
+          <div class="badge-container">
+            <span class="badge">I/O System</span>
+            <span class="badge">File Write</span>
+          </div>
+          <h2 class="card-title">Потокове збереження даних та файлова система</h2>
+          <p class="card-desc">Реалізація механізму запису даних у текстове сховище на сервері. Робота з файловими дескрипторами та фіксація користувацького вводу в data.txt.</p>
+        </div>
+        <div class="featured-action">
+          <a href="file-write.php" class="btn-run">
+            Запустити модуль
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>Практичний курс серверного програмування на PHP</div>
+    <div style="font-size: 0.75rem; margin-top: 5px;">Усі права захищені &copy; 2026</div>
+  </footer>
+</body>
+
+</html>

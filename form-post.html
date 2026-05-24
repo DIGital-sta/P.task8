@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Захищений обмін даними за методом POST</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .navbar {
+      background-color: #ffffff !important;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .navbar-brand {
+      color: #4f46e5 !important;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .btn-submit {
+      background-color: #10b981;
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: background-color 0.15s ease;
+    }
+    .btn-submit:hover {
+      background-color: #059669;
+      color: #ffffff;
+    }
+    .form-control {
+      border-radius: 8px;
+      border-color: #cbd5e1;
+      padding: 10px 14px;
+      height: auto;
+    }
+    .form-control:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+    label {
+      font-weight: 500;
+      color: #334155;
+    }
+    .form-check-label {
+      font-weight: 400;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-light">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">← Назад до панелі управління</a>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <h1 class="mb-4">Захищений обмін даними за методом POST</h1>
+
+    <div class="card">
+      <div class="card-body p-4">
+        <h2 class="h4 mb-4 font-weight-bold">Форма реєстрації транзакції (POST)</h2>
+
+        <form action="processing-post.php" method="POST">
+
+          <div class="form-group mb-3">
+            <label for="first_name">Ім'я</label>
+            <input type="text" class="form-control" id="first_name" name="first_name" placeholder="Введіть ваше ім'я" required>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="last_name">Прізвище</label>
+            <input type="text" class="form-control" id="last_name" name="last_name" placeholder="Введіть ваше прізвище" required>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="email">Електронна пошта</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="Введіть діючий email" required>
+          </div>
+
+          <div class="form-group mb-3">
+            <label class="d-block mb-2">Форма оплати</label>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="radio" name="payment" id="cash" value="Готівка" checked>
+              <label class="form-check-label" for="cash">Готівка</label>
+            </div>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="radio" name="payment" id="card" value="Банківська картка">
+              <label class="form-check-label" for="card">Банківська картка</label>
+            </div>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="radio" name="payment" id="online" value="Онлайн-оплата">
+              <label class="form-check-label" for="online">Онлайн-оплата</label>
+            </div>
+          </div>
+
+          <div class="form-group mb-4">
+            <label for="comment">Додатковий коментар</label>
+            <textarea class="form-control" id="comment" name="comment" rows="4" placeholder="Вкажіть додаткову інформацію до замовлення"></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">Надіслати дані</button>
+
+        </form>
+
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
